@@ -1,0 +1,145 @@
+.app-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.dark-theme .app-container {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.title-bar {
+  height: 50px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  -webkit-app-region: drag;
+}
+
+.dark-theme .title-bar {
+  background: rgba(30, 30, 30, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-title {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.dark-theme .app-title {
+  color: #ffffff;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+}
+
+.main-content {
+  height: calc(100vh - 130px);
+}
+
+.canvas-section,
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.dark-theme .canvas-section,
+.dark-theme .preview-section {
+  background: rgba(40, 40, 40, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+}
+
+.dark-theme .section-title {
+  color: #ffffff;
+}
+
+.preview-container {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 2px dashed #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.dark-theme .preview-container {
+  background: #2a2a2a;
+  border-color: #4a4a4a;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.placeholder {
+  text-align: center;
+  color: #888;
+  padding: 40px;
+}
+
+.dark-theme .placeholder {
+  color: #aaa;
+}
+
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+/* Fluent UI overrides for Windows 11 style */
+.ms-Button {
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.ms-Button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ms-Button--primary {
+  background: linear-gradient(135deg, #0078d4 0%, #0063b1 100%);
+  border: none;
+}
+
+.ms-Button--primary:hover {
+  background: linear-gradient(135deg, #106ebe 0%, #005a9e 100%);
+}
+
+.ms-MessageBar {
+  border-radius: 6px;
+  margin-bottom: 15px;
+}

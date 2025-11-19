@@ -1,0 +1,74 @@
+.handwriting-canvas-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  overflow: hidden;
+  position: relative;
+  min-height: 400px;
+}
+
+.dark-theme .canvas-wrapper {
+  background: #2a2a2a;
+  border-color: #4a4a4a;
+}
+
+.drawing-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvas-controls {
+  background: rgba(240, 240, 240, 0.8);
+  padding: 15px;
+  border-radius: 8px;
+  align-items: center;
+}
+
+.dark-theme .canvas-controls {
+  background: rgba(50, 50, 50, 0.8);
+}
+
+.color-picker-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.color-picker-container label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #323130;
+}
+
+.dark-theme .color-picker-container label {
+  color: #ffffff;
+}
+
+/* Fluent UI Slider overrides */
+.ms-Slider {
+  min-width: 200px;
+}
+
+.ms-Slider-slideBox {
+  border-radius: 4px;
+}
+
+.ms-Toggle {
+  margin-bottom: 0;
+}
+
+/* Color picker styling */
+.ms-ColorPicker {
+  max-width: 300px;
+}

@@ -1,0 +1,97 @@
+{
+  "name": "ai-handwriting-beautifier",
+  "version": "1.0.0",
+  "description": "AI-powered handwriting beautification app for Windows 11",
+  "main": "dist/main.js",
+  "author": "AI Handwriting Beautifier",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:electron\"",
+    "dev:renderer": "webpack serve --config webpack.renderer.config.js",
+    "dev:electron": "tsc -p tsconfig.main.json && electron .",
+    "build": "npm run build:renderer && npm run build:main",
+    "build:renderer": "webpack --config webpack.renderer.config.js --mode production",
+    "build:main": "tsc -p tsconfig.main.json",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@fluentui/react": "^8.110.10",
+    "@fluentui/react-icons": "^2.0.220",
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.1.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "^0.33.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "concurrently": "^8.2.2",
+    "css-loader": "^6.8.1",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.33.2",
+    "html-webpack-plugin": "^5.6.0",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  },
+  "build": {
+    "appId": "com.aihandwriting.beautifier",
+    "productName": "AI Handwriting Beautifier",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "appx",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "publisherName": "AI Handwriting Beautifier",
+      "verifyUpdateCodeSignature": false
+    },
+    "appx": {
+      "applicationId": "AIHandwritingBeautifier",
+      "displayName": "AI Handwriting Beautifier",
+      "publisherDisplayName": "AI Handwriting Beautifier",
+      "identityName": "AIHandwritingBeautifier",
+      "publisher": "CN=AI Handwriting Beautifier",
+      "backgroundColor": "#FFFFFF",
+      "showNameOnTiles": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Handwriting Beautifier"
+    },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraFiles": []
+  }
+}
